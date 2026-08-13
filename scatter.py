@@ -1,14 +1,4 @@
-"""
-Thermal wind scatter: DJF Delta-u against Delta-T, per model and pooled.
 
-Delta-T : pressure-weighted mean over STRAT_LEVS, cos-weighted mean over
-          WARM_BAND minus cos-weighted mean over POLAR_BAND.
-Delta-u : u at U_PLEV_TOP minus u at U_PLEV_BOT, cos-weighted over U_BAND.
-
-Standard errors are inflated for residual autocorrelation via an effective
-sample size.  Output is one scatter figure with a stats table beneath it,
-plus the same table printed and written to CSV.
-"""
 """
 Thermal wind scatter: DJF Delta-u against Delta-T, per model and pooled.
 
@@ -44,7 +34,7 @@ STRAT_LEVS = [70, 50, 30, 20, 10]     # hPa, for the Delta-T vertical mean
 
 WARM_BAND = (45, 55)                  # degrees N
 POLAR_BAND = (75, 85)
-U_BAND = (60, 70)
+U_BAND = (60, 65)
 U_PLEV_TOP, U_PLEV_BOT = 10, 70       # hPa, Delta-u = u(top) - u(bot)
 COMMON_WINDOW_MODE = 'minmax'   # 'minmax' or 'p5p95'
 DRAW_COMMON_LINES  = False    
@@ -528,110 +518,3 @@ plt.savefig(f'{OUTDIR}/thermal_wind_scatter_forest.png', dpi=300,
             bbox_inches='tight', facecolor='white')
 plt.show()
 exit(1)
-
-def band_label(b):
-    return f'{b[0]}\u2013{b[1]}\u00b0N'
-
-
-XLABEL = (f'$\\Delta T$ ({band_label(WARM_BAND)} \u2212 '
-          f'{band_label(POLAR_BAND)}, {max(STRAT_LEVS)}\u2013'
-          f'{min(STRAT_LEVS)} hPa) [K]')
-YLABEL = (f'$\\Delta u$ ($u_{{{U_PLEV_TOP}}} - u_{{{U_PLEV_BOT}}}$, '
-          f'{band_label(U_BAND)}) [m s$^{{-1}}$]')
-
-table.to_csv(f'{OUTDIR}/thermal_wind_stats.csv', index=False)
-
-fig, ax = plt.subplots(figsize=(7, 6.5))
-
-for name in ['ERA5'] + list(MODELS):
-    sub = df[df['Model'] == name]
-    if sub.empty:
-        continue
-    x, y = sub['dT'].values, sub['dU'].values
-    color = COLORS.get(name, 'gray')
-
-    ax.scatter(x, y, s=20, color=color, alpha=0.4, edgecolors='none', zorder=2)
-    ax.scatter(np.median(x), np.median(y), s=120, color=color,
-               edgecolors='black', linewidths=0.8, zorder=5, label=name)
-
-    s = stats[name]
-    xs = np.linspace(x.min(), x.max(), 100)
-    ax.plot(xs, s['slope'] * xs + s['intercept'], color=color,
-            linewidth=2 if name == 'ERA5' else 1.5, zorder=3)
-
-ax.axvspan(LO, HI, color='gray', alpha=0.07, zorder=0)
-ax.axvline(LO, color='gray', lw=0.6, ls=':', alpha=0.5, zorder=1)
-ax.axvline(HI, color='gray', lw=0.6, ls=':', alpha=0.5, zorder=1)
-
-if DRAW_COMMON_LINES:
-    xs = np.linspace(LO, HI, 50)
-    for name in src_list:
-        s = stats.get(f'{name} (common)')
-        if s:
-            ax.plot(xs, s['slope'] * xs + s['intercept'],
-                    color=COLORS.get(name, 'gray'), lw=1.5, ls='--',
-                    alpha=0.9, zorder=4)
-
-ax.axhline(0, color='black', linewidth=0.6, linestyle='--', alpha=0.3)
-ax.axvline(0, color='black', linewidth=0.6, linestyle='--', alpha=0.3)
-ax.set_xlabel(XLABEL, fontsize=10)
-ax.set_ylabel(YLABEL, fontsize=10)
-ax.set_xlim(-7, 30)
-ax.set_ylim(-10, 40)
-ax.spines['top'].set_visible(False)
-ax.spines['right'].set_visible(False)
-ax.legend(frameon=False, fontsize=11, loc='upper left')
-ax.set_facecolor('white')
-
-
-fig.patch.set_facecolor('white')
-plt.tight_layout()
-plt.savefig(f'{OUTDIR}/thermal_wind_scatter.png', dpi=300,
-            bbox_inches='tight', facecolor='white')
-plt.show()
-
-SRC = ['ERA5'] + list(MODELS)   # ERA5, CESM2-WACCM, CESM2
- 
-fig_f, (ax_ff, ax_fc) = plt.subplots(
-    2, 1, figsize=(4, 6.5), sharex=True,
-    gridspec_kw={'hspace': 0.18})
- 
- 
-def draw_forest(axf, suffix, title):
-    """suffix='' for full-range rows, ' (common)' for shared-range rows."""
-    era = stats['ERA5' + suffix]
-    e_s, e_se = era['slope'], era['stderr']
-    # ERA5 reference: dashed slope line + light 2 SE band, for THIS regime
-    axf.axvspan(e_s - 2 * e_se, e_s + 2 * e_se, color='gray', alpha=0.13, zorder=0)
-    axf.axvline(e_s, color='black', ls='--', lw=1, zorder=1)
- 
-    ys = list(range(len(SRC), 0, -1))          # SRC order, top to bottom
-    for name, y in zip(SRC, ys):
-        s = stats[name + suffix]
-        c = COLORS.get(name, 'gray')
-        axf.errorbar(s['slope'], y, xerr=2 * s['stderr'], fmt='o',
-                     color=c, mfc=c, mec='black', ms=11, mew=0.8,
-                     capsize=4, elinewidth=2, zorder=3)
- 
-    axf.set_yticks(ys)
-    axf.set_yticklabels(SRC, fontsize=11)
-    axf.set_ylim(0.4, len(SRC) + 0.6)
-    axf.tick_params(axis='y', length=0)
-    axf.spines['top'].set_visible(False)
-    axf.spines['right'].set_visible(False)
-    axf.text(0.03, 0.9, title, transform=axf.transAxes,
-             fontsize=11, style='italic')
- 
- 
-draw_forest(ax_ff, '',          'Full range')
-draw_forest(ax_fc, ' (common)', 'Shared range')
- 
-ax_fc.set_xlabel(r'Slope  $\Delta u\,/\,\Delta T$   [m s$^{-1}$ K$^{-1}$]',
-                 fontsize=10)
-# ax_fc.set_xlim(0.85, 1.75)   # uncomment if autoscale clips the wide bars
- 
-fig_f.patch.set_facecolor('white')
-plt.savefig(f'{OUTDIR}/thermal_wind_forest.png', dpi=300,
-            bbox_inches='tight', facecolor='white')
-plt.show()
-
