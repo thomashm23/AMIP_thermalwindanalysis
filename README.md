@@ -54,7 +54,7 @@ latitude–pressure contours of the DJF climatological zonal wind for ERA5,
 CESM2-CAM6 and CESM2-WACCM6, averaged over complete seasons and across the
 three ensemble members, over 0–90°N and 1000–10 hPa. The zero-wind contour is
 outlined, the 45–55°N and 75–85°N band edges are marked with dotted lines, and
-a horizontal line at 70 hPa marks the top of the layer over which the
+a horizontal line at 70 hPa marks the bottom of the layer over which the
 zonal-wind index is averaged. Uses a diverging colour map centred on zero. Panel geometry matches the
 temperature-gradient figure so the two rows stack. Saves the figure and prints
 the vortex-core wind index for each source.
