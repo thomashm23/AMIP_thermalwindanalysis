@@ -19,6 +19,7 @@ import pandas as pd
 import xarray as xr
 import matplotlib.pyplot as plt
 from scipy.stats import linregress, pearsonr
+from config import RAW_DIR, DATA_DIR, OUT_DIR
 
 warnings.filterwarnings('ignore', category=FutureWarning)
 
@@ -39,7 +40,7 @@ U_PLEV_TOP, U_PLEV_BOT = 10, 70       # hPa, Delta-u = u(top) - u(bot)
 COMMON_WINDOW_MODE = 'minmax'   # 'minmax' or 'p5p95'
 DRAW_COMMON_LINES  = False    
 
-ERA5_ROOT = '/data/REPO/reanalysis/ERA5/monthly'
+ERA5_ROOT = RAW_DIR + '/reanalysis/ERA5/monthly'
 
 # Directory layout below each model path.  The REPO tree is
 #   <path>amip/<member>/Amon/<field>/gn/*.nc
@@ -48,11 +49,11 @@ MEMBER_SUBDIR = 'amip/{member}/Amon/{field}/gn'
 
 MODELS = {
     'CESM2-WACCM': {
-        'path': '/home/hollythomas/REPO/CMIP6/CMIP6/CESM2-WACCM/',
+        'path': RAW_DIR + '/CMIP6/CMIP6/CESM2-WACCM/',
         'members': ['r1i1p1f1', 'r2i1p1f1', 'r3i1p1f1'],
     },
     'CESM2-CAM6': {
-        'path': '/home/hollythomas/REPO/CMIP6/CMIP6/CESM2/',
+        'path': RAW_DIR + '/CMIP6/CMIP6/CESM2/',
         'members': ['r1i1p1f1', 'r2i1p1f1', 'r3i1p1f1'],
     },
 }
@@ -64,7 +65,7 @@ COLORS = {
     'ALL': 'gray',
 }
 
-OUTDIR = '/home/hollythomas/data/figures/thermal_wind'
+OUTDIR = OUT_DIR + '/thermal_wind'
 
 
 # ==========================================================================

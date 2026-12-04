@@ -21,6 +21,7 @@ import numpy as np
 import xarray as xr
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
+from config import RAW_DIR, DATA_DIR, OUT_DIR
 
 warnings.filterwarnings('ignore', category=FutureWarning)
 
@@ -56,18 +57,18 @@ SHOW_CI = False
 
 MODELS = {
     'CESM2': {
-        'path': '/home/hollythomas/REPO/CMIP6/CMIP6/CESM2/',
+        'path': RAW_DIR + '/CMIP6/CMIP6/CESM2/',
         'members': ['r1i1p1f1', 'r2i1p1f1', 'r3i1p1f1'],
         'complexity': 'low',
     },
     'CESM2-WACCM': {
-        'path': '/home/hollythomas/REPO/CMIP6/CMIP6/CESM2-WACCM/',
+        'path': RAW_DIR + '/CMIP6/CMIP6/CESM2-WACCM/',
         'members': ['r1i1p1f1', 'r2i1p1f1', 'r3i1p1f1'],
         'complexity': 'high',
     },
 }
 
-ERA5_ROOT = '/data/REPO/reanalysis/ERA5/monthly'
+ERA5_ROOT = RAW_DIR + '/reanalysis/ERA5/monthly'
 
 # Panel order and displayed names -- must match the u-wind figure exactly.
 PANEL_ORDER = ['ERA5', 'CESM2-WACCM', 'CESM2']
@@ -91,7 +92,7 @@ BAND_ALPHA = 0.09
 YLIM = (190, 225)
 XTICKS = [0, 20, 40, 60, 80]
 
-OUTDIR = '/home/hollythomas/data/figures/thermal_wind/'
+OUTDIR = OUT_DIR + '/thermal_wind/'
 
 
 # ==========================================================================

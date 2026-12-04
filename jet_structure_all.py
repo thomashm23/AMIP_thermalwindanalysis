@@ -19,6 +19,7 @@ import xarray as xr
 import matplotlib.pyplot as plt
 from matplotlib.ticker import FixedLocator, FixedFormatter
 import matplotlib.colors as mcolors
+from config import RAW_DIR, DATA_DIR, OUT_DIR
 
 warnings.filterwarnings('ignore', category=FutureWarning)
 
@@ -40,15 +41,15 @@ STRAT_LEVS = [70, 50, 30, 20, 10]
 VMAX = 40
 UNORM = mcolors.TwoSlopeNorm(vmin=-15, vcenter=0.0, vmax=VMAX)
 
-ERA5_U_DIR = '/data/REPO/reanalysis/ERA5/monthly/u/'
+ERA5_U_DIR = RAW_DIR + '/reanalysis/ERA5/monthly/u/'
 
 MODELS = {
     'CESM2-WACCM': {
-        'path': '/home/hollythomas/REPO/CMIP6/CMIP6/CESM2-WACCM/',
+        'path': RAW_DIR + '/CMIP6/CMIP6/CESM2-WACCM/',
         'members': ['r1i1p1f1', 'r2i1p1f1', 'r3i1p1f1'],
     },
     'CESM2': {
-        'path': '/home/hollythomas/REPO/CMIP6/CMIP6/CESM2/',
+        'path': RAW_DIR + '/CMIP6/CMIP6/CESM2/',
         'members': ['r1i1p1f1', 'r2i1p1f1', 'r3i1p1f1'],
     },
 }
@@ -70,7 +71,7 @@ ULEVELS = np.arange(-15, 42.5, 2.5)
 XTICKS = [0, 20, 40, 60, 80]
 YTICKS = [1000, 500, 250, 100, 50, 20, 10, 5, 3, 1]
 
-OUTFILE = '/home/hollythomas/data/figures/thermal_wind/CAMWACJet.png'
+OUTFILE = OUT_DIR + '/thermal_wind/CAMWACJet.png'
 
 
 # ==========================================================================
