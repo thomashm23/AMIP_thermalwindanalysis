@@ -93,3 +93,7 @@ and ERA5 reanalysis, 1979–2014, on the standard CMIP6 pressure levels.
 - CESM2-CAM6: NCAR GDEX, https://doi.org/10.26024/800d-nj44
 - CESM2-WACCM6: ESGF, https://esgf-node.llnl.gov/search/cmip6/
 - ERA5: [Copernicus Climate Data Store](https://cds.climate.copernicus.eu/)
+
+## License
+
+MIT. See [LICENSE](LICENSE).
